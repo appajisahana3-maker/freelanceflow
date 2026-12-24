@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreelanceFlow | Manage Your Work</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #252d43}
+.logo{font-size:23px;font-weight:bold;color:#a78bfa}
+nav a{color:#bbb;text-decoration:none;margin-left:18px;font-size:14px}
+.hero{text-align:center;padding:85px 20px 60px}
+.hero h1{font-size:clamp(34px,6vw,58px);margin:0 0 18px}
+.hero h1 span{color:#a78bfa}
+.hero p{color:#aab2c5;font-size:17px;line-height:1.7;max-width:620px;margin:auto}
+.btn{display:inline-block;background:#8b5cf6;color:white;padding:14px 25px;border-radius:9px;text-decoration:none;border:0;font-size:15px;margin-top:25px;cursor:pointer}
+.container{max-width:1050px;margin:auto;padding:20px}
+.section-title{text-align:center;margin:30px 0;color:#e5e7eb}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{background:#151d32;border:1px solid #29334d;border-radius:13px;padding:24px}
+.card h3{margin-top:10px}
+.card p{color:#aab2c5;line-height:1.6;font-size:14px}
+.icon{font-size:30px}
+.demo{margin-top:45px;background:#151d32;padding:25px;border-radius:15px;border:1px solid #29334d}
+input{width:100%;padding:13px;border-radius:8px;border:1px solid #39435b;background:#0b1020;color:white;margin:9px 0}
+.project{padding:13px;background:#202b43;border-radius:8px;margin-top:10px;display:flex;justify-content:space-between;gap:10px}
+footer{text-align:center;color:#818ba2;padding:35px}
+@media(max-width:500px){nav a{margin-left:8px;font-size:12px}.hero{padding-top:60px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">FreelanceFlow</div>
+<nav><a href="#features">Features</a><a href="#demo">Demo</a></nav>
+</header>
+
+<section class="hero">
+<h1>Manage Your Work.<br><span>Grow Your Business.</span></h1>
+<p>A simple workspace to organize freelance clients, track projects and manage deadlines in one place.</p>
+<a class="btn" href="#demo">Try the Demo</a>
+</section>
+
+<main class="container">
+<h2 class="section-title" id="features">Everything in One Place</h2>
+<div class="features">
+<div class="card"><div class="icon">👥</div><h3>Client Management</h3><p>Keep client names and contact details organized.</p></div>
+<div class="card"><div class="icon">📁</div><h3>Project Tracking</h3><p>Track your projects and their progress.</p></div>
+<div class="card"><div class="icon">📅</div><h3>Deadlines</h3><p>Keep track of important project dates.</p></div>
+<div class="card"><div class="icon">💳</div><h3>Payment Tracking</h3><p>Record payments and outstanding amounts.</p></div>
+</div>
+
+<section class="demo" id="demo">
+<h2>Try Your Project Tracker</h2>
+<p style="color:#aab2c5">This is a local demo. Your projects are stored in this browser only.</p>
+<input id="projectName" placeholder="Project name">
+<input id="clientName" placeholder="Client name">
+<button class="btn" onclick="addProject()">Add Project</button>
+<div id="projects"></div>
+</section>
+</main>
+
+<footer>© 2026 FreelanceFlow. Built for independent professionals.</footer>
+
+<script>
+function addProject(){
+ const name=document.getElementById("projectName").value.trim();
+ const client=document.getElementById("clientName").value.trim();
+ if(!name||!client){alert("Please enter both fields.");return;}
+ const item=document.createElement("div");
+ item.className="project";
+ const label=document.createElement("span");
+ label.textContent=name+" — "+client;
+ const remove=document.createElement("button");
+ remove.textContent="Delete";
+ remove.onclick=()=>item.remove();
+ item.append(label,remove);
+ document.getElementById("projects").append(item);
+ document.getElementById("projectName").value="";
+ document.getElementById("clientName").value="";
+}
+</script>
+</body>
+</html>
