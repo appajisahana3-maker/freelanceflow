@@ -81,5 +81,79 @@ function addProject(){
  document.getElementById("clientName").value="";
 }
 </script>
+
+<!-- FreelanceFlow Authentication -->
+<section id="ff-auth" style="max-width:420px;margin:40px auto;padding:24px;background:#171426;color:white;border-radius:16px;font-family:Arial;">
+  <h2>Welcome to FreelanceFlow</h2>
+  <p>Manage your freelance projects in one place.</p>
+
+  <input id="ff-email" type="email" placeholder="Email address"
+    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+  <input id="ff-password" type="password" placeholder="Password"
+    style="width:100%;padding:13px;margin:8px 0;box-sizing:border-box;">
+
+  <button id="ff-signup" style="padding:12px;width:48%;">Sign Up</button>
+  <button id="ff-login" style="padding:12px;width:48%;">Log In</button>
+
+  <p id="ff-message"></p>
+  <button id="ff-logout" style="display:none;padding:10px;">Log Out</button>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "YOUR_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const email = document.getElementById("ff-email");
+const password = document.getElementById("ff-password");
+const message = document.getElementById("ff-message");
+const logout = document.getElementById("ff-logout");
+
+document.getElementById("ff-signup").onclick = async () => {
+  const { data, error } = await supabaseClient.auth.signUp({
+    email: email.value.trim(),
+    password: password.value,
+    options: {
+      emailRedirectTo: "https://appajisahana3-maker.github.io/freelanceflow/"
+    }
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Sign-up submitted! Check your email for confirmation.";
+};
+
+document.getElementById("ff-login").onclick = async () => {
+  const { error } = await supabaseClient.auth.signInWithPassword({
+    email: email.value.trim(),
+    password: password.value
+  });
+
+  message.textContent = error
+    ? error.message
+    : "Welcome back!";
+  if (!error) logout.style.display = "inline-block";
+};
+
+logout.onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  message.textContent = error ? error.message : "Logged out.";
+  logout.style.display = "none";
+};
+
+supabaseClient.auth.getSession().then(({ data }) => {
+  if (data.session) {
+    message.textContent = "You are logged in!";
+    logout.style.display = "inline-block";
+  }
+});
+</script>
+
 </body>
 </html>
